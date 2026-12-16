@@ -17,6 +17,7 @@ import {
   SkillItem,
   EducationItem,
   PublicationItem,
+  AwardItem,
 } from '../types';
 
 interface ResumeModalProps {
@@ -27,6 +28,7 @@ interface ResumeModalProps {
   skills: SkillItem[];
   education: EducationItem[];
   publications?: PublicationItem[];
+  awards?: AwardItem[];
   isDark: boolean;
 }
 
@@ -38,6 +40,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
   skills,
   education,
   publications = [],
+  awards = [],
   isDark,
 }) => {
   useEffect(() => {
@@ -147,8 +150,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               investigating catalytic interactions within Li₂S composite cathodes in Li-S
               batteries via state-of-the-art in situ and operando imaging and spectroscopic tools,
               including synchrotron-based TXM, HR-XRD, XAS, Confocal OM/Raman, as well as
-              electrochemical and calorimetric studies. Proven track record with 20 publications
-              (950+ citations) in high-impact journals (ACS Energy Letters, Nature Reviews, Advanced
+              electrochemical and calorimetric studies. Proven track record with 20+ publications
+              (1,000+ citations) in high-impact journals (ACS Energy Letters, Nature Reviews, Advanced
               Functional Materials, and a manuscript under revision at JACS). Adept at developing machine learning
               frameworks for battery safety predictions, and creating 3D scientific visualizations
               and animations in Blender. Supervised by Prof. Bing Joe Hwang. The SEED Center is advised
@@ -252,7 +255,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
           {publications.length > 0 && (
             <div>
               <h2 className="text-xs font-bold uppercase tracking-wider text-ink border-b border-slate-300 pb-1 mb-2">
-                Selected Peer-Reviewed Publications (Total 20 Publications · 950+ Citations)
+                Selected Peer-Reviewed Publications (Total 20+ Publications · 1,000+ Citations)
               </h2>
               <div className="space-y-2 text-xs">
                 {publications.slice(0, 8).map((pub, idx) => (
@@ -262,6 +265,24 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                     <span className="text-ink-soft">{pub.authors}</span>.{' '}
                     <em className="text-indigo-700 font-medium">{pub.journal}</em> ({pub.year})
                     {pub.citations && ` [${pub.citations} Citations]`}.
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {/* Honors & Awards */}
+          {awards.length > 0 && (
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-ink border-b border-slate-300 pb-1 mb-2">
+                Honors & Awards
+              </h2>
+              <div className="space-y-1.5 text-xs">
+                {awards.map((award) => (
+                  <div key={award.id} className="leading-snug">
+                    <span className="font-bold text-ink">{award.title}</span>
+                    {award.year && <span className="text-muted"> ({award.year})</span>} —{' '}
+                    <span className="text-indigo-700 font-medium">{award.organization}</span>
+                    {award.details && <span className="text-ink-soft">. {award.details}</span>}
                   </div>
                 ))}
               </div>

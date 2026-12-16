@@ -14,11 +14,11 @@ import {
 export const initialProfileData: ProfileData = {
   name: 'Dr. Elango Balaji T',
   title: 'Battery Research Scientist',
-  tagline: 'Operando Diagnostics · Li-S Battery Interfaces · Synchrotron Tomography · Materials Design',
-  bio: 'Doctoral Researcher at the SEED Center, Taiwan Tech. Specializing in diagnosing degradation pathways and catalytic interactions within Li2S composite cathodes via multimodal in-situ/operando synchrotron imaging (TXM, XAS, HR-XRD) and spectroscopy. Developing machine learning frameworks for battery safety prediction and crafting high-impact 3D scientific visualizations.',
+  tagline: 'Synchrotron X-ray Imaging & Spectroscopy · Operando Diagnostics · Battery Behavior & Degradation',
+  bio: 'Battery Research Scientist (Ph.D.) at the SEED Center, Taiwan Tech. Specializing in diagnosing battery behavior, degradation pathways, and catalytic interactions within Li2S composite cathodes via multimodal in-situ/operando synchrotron X-ray imaging (TXM, HR-XRD) and spectroscopy (XAS). Developing machine learning frameworks for battery safety prediction and crafting high-impact 3D scientific visualizations.',
   location: 'Taipei, Taiwan',
   timezone: 'Asia/Taipei (UTC+8)',
-  status: 'Ph.D. Candidate (Expected July 2026) · Open to Battery R&D & Research Scientist Opportunities',
+  status: 'Ph.D. in Chemical Engineering · Open to Battery R&D & Research Scientist Opportunities',
   phone: '(+886)-902475686',
   socials: {
     github: 'https://github.com/elangobalaji',
@@ -29,10 +29,10 @@ export const initialProfileData: ProfileData = {
     phone: '(+886)-902475686',
   },
   stats: [
-    { label: 'Publications', value: '20', description: 'In top-tier international journals' },
-    { label: 'Citations', value: '950+', description: 'Across battery & materials literature' },
-    { label: 'Conference Talks', value: '6+', description: 'Symposia & international meetings' },
-    { label: 'Beamtime Campaigns', value: 'NSRRC', description: 'TLS-16A & TPS-32A synchrotron' },
+    { label: 'Publications', value: '20+', description: 'Peer-reviewed journal articles' },
+    { label: 'Citations', value: '1,000+', description: 'Across battery & materials literature' },
+    { label: 'Conferences & Talks', value: '11', description: 'International symposia & meetings' },
+    { label: 'Honors & Awards', value: '5', description: 'Research & academic recognitions' },
   ],
   aboutParagraphs: [
     'My core research contributions center on diagnosing degradation mechanisms in Lithium-Sulfur (Li-S) batteries and unraveling catalytic material interactions within the Li2S composite cathode. To achieve this, I pioneer multimodal in-situ and operando diagnostics—adopting synchrotron-based Transmission X-ray Microscopy (TXM), High-Resolution X-ray Diffraction (HR-XRD), X-ray Absorption Spectroscopy (XAS), Confocal Optical Microscopy/Raman, and isothermal calorimetry.',
@@ -632,6 +632,12 @@ export const defaultEducation: EducationItem[] = [
 
 export const defaultNews: NewsItem[] = [
   {
+    id: 'news-ctci-2026',
+    date: '2026',
+    content: 'Awarded the 2026 CTCI Research Scholarship Award with a cash prize of NT$ 150,000.',
+    badge: 'Award',
+  },
+  {
     id: 'news-grad',
     date: 'September 2026',
     content: 'Successfully defended my Ph.D. dissertation and graduated from the SEED Center, Taiwan Tech!',
@@ -701,20 +707,34 @@ export const defaultArticles: ArticleItem[] = [
 
 export const defaultAwards: AwardItem[] = [
   {
-    id: 'a1',
-    title: 'Second prize for best project',
-    organization: 'Heber Hackathon-2020, organized by Deanery of Academics, Bishop Heber College, Tiruchirappalli, Tamil Nadu, India',
-    year: '2020',
-  },
-  {
-    id: 'a2',
-    title: 'Second prize for best poster',
-    organization: 'Young Investigators Meet (YIM-2020), Bishop Heber College, Tiruchirappalli, Tamil Nadu, India',
-    year: '2020',
+    id: 'a0',
+    title: 'CTCI Research Scholarship Award',
+    organization: 'CTCI Foundation',
+    year: '2026',
+    details: 'Awarded for excellence in doctoral research with a cash prize of NT$ 150,000.',
   },
   {
     id: 'a3',
     title: 'Highly Cited Paper Award',
     organization: 'ChemElectroChem (WILEY)',
-  }
+  },
+  {
+    id: 'a4',
+    title: 'Master’s Thesis Research Grant',
+    organization: 'Government of Tamil Nadu, India',
+    year: '2020',
+    details: 'Awarded a research grant to carry out my master’s thesis project in recognition of its impact in green energy; successfully completed and published in the Journal of Alloys and Compounds.',
+  },
+  {
+    id: 'a1',
+    title: 'Second Prize for Best Project',
+    organization: 'Heber Hackathon-2020, organized by Deanery of Academics, Bishop Heber College, Tiruchirappalli, Tamil Nadu, India',
+    year: '2020',
+  },
+  {
+    id: 'a2',
+    title: 'Second Prize for Best Poster',
+    organization: 'Young Investigators Meet (YIM-2020), Bishop Heber College, Tiruchirappalli, Tamil Nadu, India',
+    year: '2020',
+  },
 ];

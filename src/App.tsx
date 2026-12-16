@@ -7,7 +7,9 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { ResearchMetrics } from './components/ResearchMetrics';
 import { News } from './components/News';
+import { HonorsAndAwards } from './components/HonorsAndAwards';
 import { Projects } from './components/Projects';
 import { Publications } from './components/Publications';
 import { Experience } from './components/Experience';
@@ -110,7 +112,9 @@ export default function App() {
                     onOpenDeployGuide={() => setDeployGuideOpen(true)}
                     onOpenResume={() => setResumeOpen(true)}
                   />
+                  <ResearchMetrics stats={initialProfileData.stats} isDark={isDark} />
                   <News news={defaultNews} isDark={isDark} />
+                  <HonorsAndAwards awards={defaultAwards} isDark={isDark} />
                   <Contact profile={profile} isDark={isDark} />
                 </>
               }
@@ -182,6 +186,7 @@ export default function App() {
           skills={defaultSkills}
           education={defaultEducation}
           publications={defaultPublications}
+          awards={defaultAwards}
           isDark={isDark}
         />
       </div>

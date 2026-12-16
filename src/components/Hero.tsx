@@ -213,9 +213,12 @@ export const Hero: React.FC<HeroProps> = ({
               {profile.title}
             </p>
             <p className="text-xs text-ink-soft dark:text-slate-300 mt-1">
-              Ph.D. Candidate (Expected July 2026)
+              Ph.D. in Chemical Engineering
             </p>
-            <p className="text-xs text-muted dark:text-slate-400">
+            <p className="text-xs text-ink-soft dark:text-slate-300 mt-0.5">
+              Advisor: <span className="font-medium text-ink dark:text-white">Prof. Bing Joe Hwang</span>
+            </p>
+            <p className="text-xs text-muted dark:text-slate-400 mt-0.5">
               SEED Center, Taiwan Tech
             </p>
 
@@ -286,10 +289,20 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           {/* Bio & Academic Mission (al-folio main column) */}
-          <div className="flex-1 space-y-4 text-ink dark:text-slate-100">
-            <div className="space-y-3 text-base leading-relaxed">
+          <div className="flex-1 space-y-5 text-ink dark:text-slate-100">
+            {/* Editorial Positioning Header */}
+            <div className="pb-4 border-b border-rule dark:border-slate-800">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-widest text-terracotta dark:text-orange-400 mb-1.5">
+                Battery Research Scientist · Operando Imaging/Spectroscopy Expert · ML-Driven Battery Safety
+              </div>
+              <h2 className="font-display text-2xl sm:text-[1.75rem] font-medium leading-snug tracking-tight text-ink dark:text-white">
+                Unraveling Battery Behavior &amp; Degradation via Synchrotron X-ray Imaging, Spectroscopy &amp; Operando Diagnostics
+              </h2>
+            </div>
+
+            <div className="space-y-3 text-sm sm:text-base leading-relaxed">
               <p>
-                I am a <strong className="text-ink dark:text-white font-semibold">Battery Research Scientist</strong> and doctoral candidate at the{' '}
+                I am a <strong className="text-ink dark:text-white font-semibold">Battery Research Scientist</strong> (Ph.D. in Chemical Engineering) at the{' '}
                 <a
                   href="https://seed.ntust.edu.tw"
                   target="_blank"
@@ -300,31 +313,25 @@ export const Hero: React.FC<HeroProps> = ({
                 </a>
                 , Department of Chemical Engineering,{' '}
                 <strong className="text-ink dark:text-white font-semibold">National Taiwan University of Science and Technology (Taiwan Tech)</strong>,
-                under the supervision of <strong className="text-ink dark:text-white font-semibold">Prof. Bing Joe Hwang</strong> (National Chair Professor).
+                supervised by <strong className="text-ink dark:text-white font-semibold">Prof. Bing Joe Hwang</strong> (National Chair Professor).
               </p>
 
-              <p className="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed">
-                My research centers on diagnosing degradation pathways and investigating catalytic
-                interactions within <strong className="text-ink dark:text-white font-semibold">Li₂S composite cathodes</strong> in Lithium–Sulfur (Li-S)
-                batteries via multimodal <em>in-situ</em> and <em>operando</em> imaging and spectroscopy.
-                I utilize synchrotron-based <strong className="text-ink dark:text-white font-semibold">Transmission X-ray Microscopy (TXM)</strong>,{' '}
-                <strong className="text-ink dark:text-white font-semibold">High-Resolution X-ray Diffraction (HR-XRD)</strong>, and{' '}
-                <strong className="text-ink dark:text-white font-semibold">X-ray Absorption Spectroscopy (XAS)</strong> at the National Synchrotron Radiation
-                Research Center (NSRRC) beamlines TLS-16A and TPS-32A, coupled with Confocal Optical
-                Microscopy/Raman and isothermal calorimetry.
+              <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
+                My research focuses on uncovering real-time <strong className="text-ink dark:text-white font-semibold">battery behavior, degradation pathways, and catalytic interactions</strong> within{' '}
+                <strong className="text-ink dark:text-white font-semibold">Li₂S composite cathodes</strong> and Lithium–Sulfur (Li–S) cells. By combining{' '}
+                <strong className="text-ink dark:text-white font-semibold">synchrotron-based Transmission X-ray Microscopy (TXM)</strong>,{' '}
+                <strong className="text-ink dark:text-white font-semibold">X-ray Absorption Spectroscopy (XAS)</strong>, and{' '}
+                <strong className="text-ink dark:text-white font-semibold">High-Resolution X-ray Diffraction (HR-XRD)</strong> with laboratory{' '}
+                <em>operando</em> Confocal Optical Microscopy/Raman and isothermal calorimetry, I directly link nanoscale chemical and morphological transformations to macroscopic cell performance and failure.
               </p>
 
-              <p className="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed">
-                To date, I have authored and co-authored <strong className="text-ink dark:text-white font-semibold">20 publications (950+ citations)</strong> in
+              <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
+                To date, I have authored and co-authored <strong className="text-ink dark:text-white font-semibold">20+ publications (1,000+ citations)</strong> in
                 high-impact journals, including <em>ACS Energy Letters</em>, <em>Nature Reviews Clean Technology</em>,{' '}
                 <em>Advanced Functional Materials</em>, and a manuscript under revision at the{' '}
-                <em>Journal of the American Chemical Society (JACS)</em>.
-              </p>
-
-              <p className="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed">
-                In addition to laboratory and synchrotron diagnostics, I formulate{' '}
-                <strong className="text-ink dark:text-white font-semibold">machine learning frameworks for battery safety</strong> and thermal runaway
-                prediction, and craft publication-grade <strong className="text-ink dark:text-white font-semibold">3D scientific visualizations and animations in Blender</strong>.
+                <em>Journal of the American Chemical Society (JACS)</em>. Alongside experimental diagnostics, I develop{' '}
+                <strong className="text-ink dark:text-white font-semibold">machine learning frameworks for battery safety</strong> and craft publication-grade{' '}
+                <strong className="text-ink dark:text-white font-semibold">3D scientific visualizations in Blender</strong>.
               </p>
             </div>
 
@@ -346,10 +353,10 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
 
             {/* Quick Metrics Bar (al-folio academic badges) */}
-            <div className="pt-2 flex flex-wrap gap-2 text-xs">
+            <div className="pt-1 flex flex-wrap gap-2 text-xs">
               <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full font-medium bg-orange-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-orange-200 dark:border-blue-800">
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>20 Publications · 950+ Citations</span>
+                <span>20+ Publications · 1,000+ Citations</span>
               </span>
 
               <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">

@@ -17,7 +17,7 @@ export const News: React.FC<NewsProps> = ({ news, isDark }) => {
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
             <h2 className="text-xl font-bold tracking-tight text-ink dark:text-white">
-              news
+              News
             </h2>
           </div>
 
@@ -46,7 +46,7 @@ export const News: React.FC<NewsProps> = ({ news, isDark }) => {
               className="p-3 sm:px-4 sm:py-3.5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6 hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors"
             >
               {/* Date */}
-              <div className="w-28 shrink-0 flex items-center space-x-2">
+              <div className="sm:w-44 shrink-0 flex items-center space-x-2">
                 <span className="font-mono text-xs font-medium text-muted dark:text-slate-400">
                   {item.date}
                 </span>
@@ -57,6 +57,8 @@ export const News: React.FC<NewsProps> = ({ news, isDark }) => {
                         ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
                         : item.badge === 'Graduation'
                         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                        : item.badge === 'Award'
+                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
                         : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >
