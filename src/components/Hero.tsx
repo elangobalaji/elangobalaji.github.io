@@ -235,7 +235,7 @@ export const Hero: React.FC<HeroProps> = ({
               </a>
 
               <a
-                href="https://scholar.google.com"
+                href={profile.socials.googleScholar || 'https://scholar.google.com/citations?user=3Zqj4_MAAAAJ&hl=en'}
                 target="_blank"
                 rel="noreferrer"
                 className="al-folio-btn"

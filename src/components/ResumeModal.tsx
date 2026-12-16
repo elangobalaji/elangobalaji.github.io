@@ -135,7 +135,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               <span>•</span>
               <span className="flex items-center space-x-1">
                 <Linkedin className="w-3 h-3 text-slate-400" />
-                <span>linkedin.com/in/elangobalaji</span>
+                <span>linkedin.com/in/elango-balaji</span>
               </span>
             </div>
           </div>

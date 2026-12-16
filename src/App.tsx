@@ -14,6 +14,7 @@ import { Projects } from './components/Projects';
 import { Publications } from './components/Publications';
 import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
+import { Blog } from './components/Blog';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { GitHubDeployModal } from './components/GitHubDeployModal';
@@ -29,6 +30,7 @@ import {
   defaultPresentations,
   defaultAwards,
   defaultNews,
+  defaultBlogPosts,
 } from './data/profileData';
 import { ProfileData } from './types';
 
@@ -51,11 +53,20 @@ export default function App() {
     return false; // Clean, high-contrast academic al-folio theme
   });
 
-  const [profile, setProfile] = useState<ProfileData>(() => {
+  const [profile] = useState<ProfileData>(() => {
     const saved = localStorage.getItem('portfolio_profile');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        return {
+          ...initialProfileData,
+          ...parsed,
+          name: initialProfileData.name,
+          socials: {
+            ...parsed.socials,
+            ...initialProfileData.socials,
+          },
+        };
       } catch {
         return initialProfileData;
       }
@@ -157,6 +168,14 @@ export default function App() {
               element={
                 <div className="py-8">
                   <Skills skills={defaultSkills} isDark={isDark} />
+                </div>
+              }
+            />
+            <Route
+              path="/blog"
+              element={
+                <div className="py-8">
+                  <Blog initialPosts={defaultBlogPosts} isDark={isDark} />
                 </div>
               }
             />

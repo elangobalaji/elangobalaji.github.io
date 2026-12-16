@@ -9,6 +9,7 @@ import {
   AwardItem,
   ArticleItem,
   NewsItem,
+  BlogPost,
 } from '../types';
 
 export const initialProfileData: ProfileData = {
@@ -22,10 +23,10 @@ export const initialProfileData: ProfileData = {
   phone: '(+886)-902475686',
   socials: {
     github: 'https://github.com/elangobalaji',
-    linkedin: 'https://linkedin.com/in/elangobalaji',
+    linkedin: 'https://www.linkedin.com/in/elango-balaji',
     twitter: 'https://twitter.com/elangobalaji',
     email: 'elangobalaji@gmail.com',
-    googleScholar: 'https://scholar.google.com',
+    googleScholar: 'https://scholar.google.com/citations?user=3Zqj4_MAAAAJ&hl=en',
     phone: '(+886)-902475686',
   },
   stats: [
@@ -738,3 +739,49 @@ export const defaultAwards: AwardItem[] = [
     year: '2020',
   },
 ];
+
+export const defaultBlogPosts: BlogPost[] = [
+  {
+    id: 'blog-ctci-2026',
+    title: 'Honored with the 2026 CTCI Research Scholarship Award',
+    date: 'December 2026',
+    category: 'Achievement',
+    summary:
+      'Grateful to receive the 2026 CTCI Research Scholarship Award (NT$ 150,000) recognizing doctoral research excellence in operando battery diagnostics and clean energy storage.',
+    content: [
+      'I am deeply honored to share that I have been awarded the 2026 CTCI Research Scholarship Award by the CTCI Foundation, accompanied by a cash prize of NT$ 150,000.',
+      'This recognition reflects years of collaborative effort at the Sustainable Energy Development (SEED) Center at National Taiwan University of Science and Technology (Taiwan Tech) under the mentorship of Prof. Bing Joe Hwang. My doctoral research focused on elucidating degradation mechanisms and catalytic interfacial dynamics in Li–S batteries using multimodal operando synchrotron X-ray imaging and spectroscopy.',
+      'I am sincerely grateful to my advisor, laboratory colleagues, beamline scientists at NSRRC, and the CTCI Foundation for supporting next-generation energy storage research in Taiwan.',
+    ],
+    tags: ['CTCI Award', 'Scholarship', 'SEED Center', 'Battery Research'],
+  },
+  {
+    id: 'blog-phd-graduation-2026',
+    title: 'Ph.D. Dissertation Defense & Graduation from Taiwan Tech',
+    date: 'September 2026',
+    category: 'Achievement',
+    summary:
+      'Successfully defended my Ph.D. dissertation in Chemical Engineering on mechanistic insights into Li–S batteries via multimodal operando techniques.',
+    content: [
+      'After an inspiring and rigorous doctoral journey in Taipei, I have officially defended my Ph.D. dissertation and graduated in Chemical Engineering from National Taiwan University of Science and Technology (Taiwan Tech).',
+      'My dissertation, "Mechanistic insights into Li-S batteries via multimodal operando techniques," brings together synchrotron Transmission X-ray Microscopy (TXM), X-ray Absorption Spectroscopy (XAS), High-Resolution XRD, Confocal Optical Microscopy/Raman, and isothermal calorimetry to capture real-time electrode transformations under active cycling.',
+      'Looking forward, I am excited to apply these operando diagnostic methodologies and machine learning frameworks for battery safety prediction toward next-generation energy storage technologies.',
+    ],
+    tags: ['Ph.D. Graduation', 'Taiwan Tech', 'Operando Diagnostics', 'Li-S Batteries'],
+  },
+  {
+    id: 'blog-synchrotron-operando-2026',
+    title: 'Inside the Synchrotron: Multimodal Operando TXM & XAS Campaigns at NSRRC',
+    date: 'March 2026',
+    category: 'Research',
+    summary:
+      'Reflections from our operando synchrotron beamtime campaigns at NSRRC (TLS-16A & TPS-32A) and presenting live nanoscale Li₂S phase dynamics at the SEED Symposium.',
+    content: [
+      'Traditional ex-situ battery characterization only captures frozen snapshots after disassembly—often missing fleeting reaction intermediates and air-sensitive phase transitions. Conducting operando synchrotron experiments bridges that gap by letting us watch electrodes evolve in real time.',
+      'Across multiple beamtime campaigns at the National Synchrotron Radiation Research Center (NSRRC) on beamlines TLS-16A and TPS-32A, we integrated custom operando electrochemical cells with nanoscale Transmission X-ray Microscopy (TXM) and Tender X-ray Absorption Spectroscopy (XAS) to directly correlate chemical oxidation states with 3D morphological changes in Li₂S cathodes.',
+      'Sharing these mechanistic findings at the iSEED and SEED International Symposiums and the NSRRC Users’ Meetings has sparked invaluable discussions with researchers worldwide working on practical high-energy batteries.',
+    ],
+    tags: ['Synchrotron', 'NSRRC', 'TXM', 'XAS', 'Operando'],
+  },
+];
+

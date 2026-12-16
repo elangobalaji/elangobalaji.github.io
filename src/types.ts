@@ -131,3 +131,19 @@ export interface ArticleItem {
   link?: string;
 }
 
+export type BlogCategory = 'Achievement' | 'Research' | 'Conference' | 'Update';
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  date: string;
+  category: BlogCategory;
+  summary: string;
+  content: string[];
+  image?: string;
+  imageCaption?: string;
+  tags: string[];
+  isLocalDraft?: boolean;
+}
+
+

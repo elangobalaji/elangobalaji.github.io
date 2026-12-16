@@ -59,7 +59,7 @@ export const Contact: React.FC<ContactProps> = ({ profile, isDark }) => {
     <section id="contact" className="py-12 border-t border-rule dark:border-slate-800">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-xl font-bold tracking-tight text-ink dark:text-white mb-2">
-          contact
+          Contact
         </h2>
         <p className="text-xs text-ink-soft dark:text-slate-400 mb-8">
           Feel free to reach out for research collaborations or academic inquiries.
@@ -118,12 +118,12 @@ export const Contact: React.FC<ContactProps> = ({ profile, isDark }) => {
                 <span>
                   Google Scholar:{' '}
                   <a
-                    href="https://scholar.google.com"
+                    href={profile.socials.googleScholar || 'https://scholar.google.com/citations?user=3Zqj4_MAAAAJ&hl=en'}
                     target="_blank"
                     rel="noreferrer"
                     className="academic-link font-medium"
                   >
-                    scholar.google.com
+                    Google Scholar Profile
                   </a>
                 </span>
               </div>
