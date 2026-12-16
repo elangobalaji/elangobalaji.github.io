@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Deep Ink Rounded Badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B1220" stroke="#EA580C" stroke-opacity="0.35" stroke-width="2" />
+
+  <!-- Synchrotron X-ray Orbital Ring (Back Arc) -->
+  <ellipse
+    cx="32"
+    cy="34"
+    rx="23"
+    ry="9"
+    transform="rotate(-26 32 34)"
+    stroke="#EA580C"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+
+  <!-- Battery Cell Cap -->
+  <rect x="26" y="10" width="12" height="4.5" rx="1.8" fill="#FAFAF7" />
+
+  <!-- Battery Cell Body -->
+  <rect x="19" y="16" width="26" height="36" rx="5" fill="#0B1220" stroke="#FAFAF7" stroke-width="3.4" />
+
+  <!-- High-Contrast Energy Bolt Inside Cell -->
+  <path
+    d="M34.5 22L25.5 35H32L29.5 46L38.5 33H32L34.5 22Z"
+    fill="#F97316"
+  />
+
+  <!-- Synchrotron Beam Focal Node -->
+  <circle cx="51" cy="24.5" r="3.5" fill="#FB923C" />
+</svg>
