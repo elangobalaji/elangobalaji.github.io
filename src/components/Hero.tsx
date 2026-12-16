@@ -302,36 +302,25 @@ export const Hero: React.FC<HeroProps> = ({
 
             <div className="space-y-3 text-sm sm:text-base leading-relaxed">
               <p>
-                I am a <strong className="text-ink dark:text-white font-semibold">Battery Research Scientist</strong> (Ph.D. in Chemical Engineering) at the{' '}
+                I am a <strong className="text-ink dark:text-white font-semibold">Battery Research Scientist</strong> (Ph.D., Taiwan Tech) at the{' '}
                 <a
                   href="https://seed.ntust.edu.tw"
                   target="_blank"
                   rel="noreferrer"
                   className="academic-link font-medium"
                 >
-                  Sustainable Energy Development (SEED) Center
+                  SEED Center
                 </a>
-                , Department of Chemical Engineering,{' '}
-                <strong className="text-ink dark:text-white font-semibold">National Taiwan University of Science and Technology (Taiwan Tech)</strong>,
-                supervised by <strong className="text-ink dark:text-white font-semibold">Prof. Bing Joe Hwang</strong> (National Chair Professor).
+                , advised by <strong className="text-ink dark:text-white font-semibold">Prof. Bing Joe Hwang</strong> (National Chair Professor). I diagnose{' '}
+                <strong className="text-ink dark:text-white font-semibold">battery behavior, degradation pathways, and interfacial catalysis</strong> in Li–S and Li₂S cathodes using multimodal <em>operando</em>{' '}
+                <strong className="text-ink dark:text-white font-semibold">synchrotron TXM, XAS, and HR-XRD</strong> alongside Confocal OM/Raman and isothermal calorimetry.
               </p>
 
               <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
-                My research focuses on uncovering real-time <strong className="text-ink dark:text-white font-semibold">battery behavior, degradation pathways, and catalytic interactions</strong> within{' '}
-                <strong className="text-ink dark:text-white font-semibold">Li₂S composite cathodes</strong> and Lithium–Sulfur (Li–S) cells. By combining{' '}
-                <strong className="text-ink dark:text-white font-semibold">synchrotron-based Transmission X-ray Microscopy (TXM)</strong>,{' '}
-                <strong className="text-ink dark:text-white font-semibold">X-ray Absorption Spectroscopy (XAS)</strong>, and{' '}
-                <strong className="text-ink dark:text-white font-semibold">High-Resolution X-ray Diffraction (HR-XRD)</strong> with laboratory{' '}
-                <em>operando</em> Confocal Optical Microscopy/Raman and isothermal calorimetry, I directly link nanoscale chemical and morphological transformations to macroscopic cell performance and failure.
-              </p>
-
-              <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
-                To date, I have authored and co-authored <strong className="text-ink dark:text-white font-semibold">20+ publications (1,000+ citations)</strong> in
-                high-impact journals, including <em>ACS Energy Letters</em>, <em>Nature Reviews Clean Technology</em>,{' '}
-                <em>Advanced Functional Materials</em>, and a manuscript under revision at the{' '}
-                <em>Journal of the American Chemical Society (JACS)</em>. Alongside experimental diagnostics, I develop{' '}
-                <strong className="text-ink dark:text-white font-semibold">machine learning frameworks for battery safety</strong> and craft publication-grade{' '}
-                <strong className="text-ink dark:text-white font-semibold">3D scientific visualizations in Blender</strong>.
+                My work spans <strong className="text-ink dark:text-white font-semibold">20+ publications (1,000+ citations)</strong> in venues including{' '}
+                <em>ACS Energy Letters</em>, <em>Nature Reviews Clean Technology</em>, and <em>Advanced Functional Materials</em> (with a manuscript under revision at <em>JACS</em>), alongside{' '}
+                <strong className="text-ink dark:text-white font-semibold">ML frameworks for battery safety</strong> and publication-grade{' '}
+                <strong className="text-ink dark:text-white font-semibold">3D scientific visuals in Blender</strong>.
               </p>
             </div>
 
