@@ -1,6 +1,7 @@
 import React from 'react';
 import { Activity, Microscope, Layers, Box, Cpu, Compass } from 'lucide-react';
 import { SkillItem } from '../types';
+import { Certifications } from './Certifications';
 
 interface SkillsProps {
   skills: SkillItem[];
@@ -51,7 +52,7 @@ export const Skills: React.FC<SkillsProps> = ({ skills, isDark }) => {
     <section id="skills" className="py-12 border-t border-rule dark:border-slate-800">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-xl font-bold tracking-tight text-ink dark:text-white mb-2">
-          skills & diagnostics
+          Skills &amp; Diagnostics
         </h2>
         <p className="text-xs text-ink-soft dark:text-slate-400 mb-8">
           Experimental capabilities across synchrotron beamline campaigns, electrochemistry, and computational modeling.
@@ -98,6 +99,8 @@ export const Skills: React.FC<SkillsProps> = ({ skills, isDark }) => {
             );
           })}
         </div>
+
+        <Certifications isDark={isDark} compact />
       </div>
     </section>
   );

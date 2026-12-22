@@ -288,6 +288,20 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               </div>
             </div>
           )}
+
+          {/* Certifications & Professional Development */}
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-ink border-b border-slate-300 pb-1 mb-2">
+              Certifications &amp; Professional Development
+            </h2>
+            <div className="text-xs leading-snug">
+              <span className="font-bold text-ink">McKinsey Forward Program</span> —{' '}
+              <span className="text-indigo-700 font-medium">McKinsey &amp; Company</span>.{' '}
+              <span className="text-ink-soft">
+                Industry skills: Structured Problem Solving, Adaptability &amp; Resilience, Self-Leadership, Critical Thinking, Stakeholder Management, and Effective Communication.
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

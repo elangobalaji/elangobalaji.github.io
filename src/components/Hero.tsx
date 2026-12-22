@@ -286,6 +286,27 @@ export const Hero: React.FC<HeroProps> = ({
               <MapPin className="w-3.5 h-3.5 shrink-0 text-slate-400" />
               <span>Taipei, Taiwan (UTC+8)</span>
             </div>
+
+            {/* McKinsey Forward Badge (scrolls to full certification details) */}
+            <a
+              href="#certifications"
+              className="mt-4 group inline-flex items-center gap-3 rounded-xl p-2 pr-3 border border-rule dark:border-slate-700/80 bg-surface dark:bg-slate-800/60 hover:border-terracotta/60 dark:hover:border-orange-400/60 shadow-2xs transition-all"
+              title="View McKinsey Forward Program details"
+            >
+              <img
+                src="/assets/aistudio/mckinsey-org-forward-program_f10f2d83.png"
+                alt="McKinsey.org Forward Program Badge"
+                className="w-14 h-14 rounded-lg object-contain shrink-0 group-hover:scale-105 transition-transform"
+              />
+              <div className="text-left">
+                <div className="text-xs font-semibold text-ink dark:text-white leading-tight">
+                  McKinsey Forward
+                </div>
+                <div className="text-[11px] text-terracotta dark:text-orange-400 font-medium mt-0.5 group-hover:underline">
+                  View details ↓
+                </div>
+              </div>
+            </a>
           </div>
 
           {/* Bio & Academic Mission (al-folio main column) */}
