@@ -130,8 +130,92 @@ export const Hero: React.FC<HeroProps> = ({
                 <span>SEED Center, Taiwan Tech</span>
               </div>
 
+              {/* Icon-Only Social Links */}
+              <div className="flex items-center gap-2.5 pt-0.5">
+                <a
+                  href={profile.socials.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  title="LinkedIn"
+                  aria-label="LinkedIn"
+                  className={`inline-flex items-center justify-center w-9 h-9 rounded-lg border transition-colors ${
+                    isDark
+                      ? 'border-slate-700/80 bg-slate-900/70 text-slate-300 hover:border-orange-400 hover:text-orange-400'
+                      : 'border-rule bg-surface/90 text-ink-soft hover:border-terracotta hover:text-terracotta'
+                  }`}
+                >
+                  <Linkedin className="w-[17px] h-[17px]" />
+                </a>
+
+                <a
+                  href={
+                    profile.socials.googleScholar ||
+                    'https://scholar.google.com/citations?user=3Zqj4_MAAAAJ&hl=en'
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Google Scholar"
+                  aria-label="Google Scholar"
+                  className={`inline-flex items-center justify-center w-9 h-9 rounded-lg border transition-colors ${
+                    isDark
+                      ? 'border-slate-700/80 bg-slate-900/70 text-slate-300 hover:border-orange-400 hover:text-orange-400'
+                      : 'border-rule bg-surface/90 text-ink-soft hover:border-terracotta hover:text-terracotta'
+                  }`}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="w-[18px] h-[18px]"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" />
+                  </svg>
+                </a>
+
+                <a
+                  href={profile.socials.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  title="GitHub"
+                  aria-label="GitHub"
+                  className={`inline-flex items-center justify-center w-9 h-9 rounded-lg border transition-colors ${
+                    isDark
+                      ? 'border-slate-700/80 bg-slate-900/70 text-slate-300 hover:border-orange-400 hover:text-orange-400'
+                      : 'border-rule bg-surface/90 text-ink-soft hover:border-terracotta hover:text-terracotta'
+                  }`}
+                >
+                  <Github className="w-[17px] h-[17px]" />
+                </a>
+
+                <a
+                  href={`mailto:${profile.socials.email}`}
+                  title="Email"
+                  aria-label="Email"
+                  className={`inline-flex items-center justify-center w-9 h-9 rounded-lg border transition-colors ${
+                    isDark
+                      ? 'border-slate-700/80 bg-slate-900/70 text-slate-300 hover:border-orange-400 hover:text-orange-400'
+                      : 'border-rule bg-surface/90 text-ink-soft hover:border-terracotta hover:text-terracotta'
+                  }`}
+                >
+                  <Mail className="w-[17px] h-[17px]" />
+                </a>
+
+                <a
+                  href={`tel:${profile.phone}`}
+                  title="Phone"
+                  aria-label="Phone"
+                  className={`inline-flex items-center justify-center w-9 h-9 rounded-lg border transition-colors ${
+                    isDark
+                      ? 'border-slate-700/80 bg-slate-900/70 text-slate-300 hover:border-orange-400 hover:text-orange-400'
+                      : 'border-rule bg-surface/90 text-ink-soft hover:border-terracotta hover:text-terracotta'
+                  }`}
+                >
+                  <Phone className="w-[17px] h-[17px]" />
+                </a>
+              </div>
+
               {/* Clean Primary & Secondary Actions */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-1 flex flex-wrap items-center gap-3">
                 <Link
                   to="/publications"
                   className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracotta-hover text-white text-sm font-semibold transition-colors shadow-xs whitespace-nowrap"
