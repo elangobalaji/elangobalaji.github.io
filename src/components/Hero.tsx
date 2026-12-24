@@ -25,6 +25,8 @@ import {
 import { ProfileData } from '../types';
 import { ResearchMetrics, MetricStat } from './ResearchMetrics';
 import { SynchrotronOrbital } from './SynchrotronOrbital';
+import { XasEdgeSimulator } from './XasEdgeSimulator';
+import { InteractiveWebBackground } from './InteractiveWebBackground';
 
 interface HeroProps {
   profile: ProfileData;
@@ -92,9 +94,12 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Spacious, Uncluttered Opening Hero */}
       <section
         id="home-hero"
-        className="min-h-[76vh] flex flex-col justify-center py-16 sm:py-20 lg:py-24"
+        className="relative overflow-hidden min-h-[76vh] flex flex-col justify-center py-16 sm:py-20 lg:py-24"
       >
-        <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+        {/* Interactive Condensed Web confined strictly to the opening Hero */}
+        <InteractiveWebBackground isDark={isDark} />
+
+        <div className="relative z-10 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Editorial Title Lockup */}
             <div className="lg:col-span-8 space-y-6">
@@ -478,6 +483,9 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Compact Interactive Synchrotron XAS Simulation Panel */}
+        <XasEdgeSimulator isDark={isDark} />
       </div>
 
       {/* Photo Guide Modal */}

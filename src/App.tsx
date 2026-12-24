@@ -6,7 +6,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
-import { InteractiveWebBackground } from './components/InteractiveWebBackground';
 import { Hero } from './components/Hero';
 import { News } from './components/News';
 import { HonorsAndAwards } from './components/HonorsAndAwards';
@@ -102,9 +101,6 @@ export default function App() {
           isDark ? 'bg-slate-900 text-slate-100' : 'bg-paper text-ink'
         }`}
       >
-        {/* Subtle Interactive Molecular / Constellation Web Background */}
-        <InteractiveWebBackground isDark={isDark} />
-
         {/* al-folio Navigation */}
         <Navbar
           profile={profile}
