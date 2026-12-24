@@ -1,85 +1,154 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { BookOpen, Quote, Presentation, Award, ArrowUpRight } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
 
 export interface MetricStat {
   label: string;
   value: string;
-  description: string;
+  description?: string;
 }
+
+const DIGIT_REEL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+interface RollingDigitProps {
+  digit: number;
+  delayMs: number;
+  durationMs: number;
+}
+
+const RollingDigit: React.FC<RollingDigitProps> = ({ digit, delayMs, durationMs }) => {
+  const trackRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+
+    const targetIndex = 10 + digit;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      el.style.transition = 'none';
+      el.style.transform = `translateY(-${targetIndex * 1.15}em)`;
+      return;
+    }
+
+    // Start at top of reel, then smoothly roll down to the target digit on next frame
+    el.style.transition = 'none';
+    el.style.transform = 'translateY(0em)';
+
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        if (!trackRef.current) return;
+        trackRef.current.style.transition = `transform ${durationMs}ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`;
+        trackRef.current.style.transform = `translateY(-${targetIndex * 1.15}em)`;
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }, [digit, delayMs, durationMs]);
+
+  return (
+    <span className="inline-block overflow-hidden h-[1.15em] leading-[1.15em] align-bottom">
+      <span ref={trackRef} className="inline-flex flex-col will-change-transform">
+        {DIGIT_REEL.map((num, idx) => (
+          <span
+            key={idx}
+            className="h-[1.15em] leading-[1.15em] flex items-center justify-center select-none"
+          >
+            {num}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+};
+
+interface RollingNumberProps {
+  value: string;
+  baseDelayMs?: number;
+}
+
+export const RollingNumber: React.FC<RollingNumberProps> = ({ value, baseDelayMs = 0 }) => {
+  const chars = value.split('');
+  let digitPosition = 0;
+
+  return (
+    <span className="inline-flex items-baseline tabular-nums" aria-label={value}>
+      {chars.map((char, idx) => {
+        if (/\d/.test(char)) {
+          const currentPos = digitPosition;
+          digitPosition += 1;
+          return (
+            <RollingDigit
+              key={`${idx}-${char}`}
+              digit={Number(char)}
+              delayMs={baseDelayMs + currentPos * 85}
+              durationMs={1150 + currentPos * 170}
+            />
+          );
+        }
+
+        const isPlus = char === '+';
+        return (
+          <span
+            key={`${idx}-${char}`}
+            className={`leading-[1.15em] ${
+              isPlus ? 'text-terracotta dark:text-orange-400 ml-0.5' : ''
+            }`}
+          >
+            {char}
+          </span>
+        );
+      })}
+    </span>
+  );
+};
 
 interface ResearchMetricsProps {
   stats: MetricStat[];
   isDark: boolean;
+  embedded?: boolean;
 }
 
-export const ResearchMetrics: React.FC<ResearchMetricsProps> = ({ stats, isDark }) => {
+export const ResearchMetrics: React.FC<ResearchMetricsProps> = ({
+  stats,
+  isDark,
+  embedded = false,
+}) => {
   if (!stats || stats.length === 0) return null;
 
-  const getIcon = (label: string) => {
-    const lower = label.toLowerCase();
-    if (lower.includes('publication')) return <BookOpen className="w-4 h-4 text-terracotta dark:text-orange-400" />;
-    if (lower.includes('citation')) return <Quote className="w-4 h-4 text-terracotta dark:text-orange-400" />;
-    if (lower.includes('conference') || lower.includes('talk')) return <Presentation className="w-4 h-4 text-terracotta dark:text-orange-400" />;
-    return <Award className="w-4 h-4 text-terracotta dark:text-orange-400" />;
-  };
-
   return (
-    <section id="research-impact" className="py-8 border-t border-rule dark:border-slate-800">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold tracking-tight text-ink dark:text-white">
-            Research Impact
-          </h2>
-          <Link
-            to="/publications"
-            className="text-xs font-semibold text-terracotta dark:text-blue-400 hover:underline inline-flex items-center space-x-1"
-          >
-            <span>Explore Publications</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-
-        <div
-          className={`grid grid-cols-2 lg:grid-cols-4 rounded-lg border overflow-hidden ${
-            isDark
-              ? 'bg-slate-900/60 border-slate-800 divide-slate-800/80'
-              : 'bg-surface border-rule divide-slate-100'
-          } divide-y lg:divide-y-0 lg:divide-x`}
-        >
-          {stats.map((stat, index) => {
-            const isRightColOnMobile = index % 2 === 1;
-            const borderMobileClass = isRightColOnMobile
-              ? isDark
-                ? 'border-l border-slate-800/80 lg:border-l'
-                : 'border-l border-slate-100 lg:border-l'
-              : '';
-
-            return (
-              <div
-                key={stat.label}
-                className={`p-4 sm:p-5 flex flex-col justify-between transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40 ${borderMobileClass}`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted dark:text-slate-400">
-                    {stat.label}
-                  </span>
-                  {getIcon(stat.label)}
-                </div>
-
-                <div>
-                  <div className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink dark:text-white tabular-nums">
-                    {stat.value}
-                  </div>
-                  <p className="text-xs text-ink-soft dark:text-slate-400 mt-1.5 leading-snug">
-                    {stat.description}
-                  </p>
-                </div>
+    <div
+      id="research-impact"
+      className={
+        embedded
+          ? `mt-12 pt-8 border-t ${isDark ? 'border-slate-800/90' : 'border-rule'}`
+          : `py-8 border-t ${isDark ? 'border-slate-800' : 'border-rule'}`
+      }
+    >
+      <div className={embedded ? '' : 'max-w-5xl mx-auto px-4 sm:px-6 lg:px-8'}>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          {stats.map((stat, index) => (
+            <div key={stat.label} className="space-y-1">
+              <div className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink dark:text-white">
+                <RollingNumber value={stat.value} baseDelayMs={index * 130} />
               </div>
-            );
-          })}
+
+              <div className="text-xs sm:text-sm font-semibold text-ink dark:text-slate-100">
+                {stat.label}
+              </div>
+
+              {stat.description && (
+                <p className="text-xs text-muted dark:text-slate-400 leading-snug">
+                  {stat.description}
+                </p>
+              )}
+            </div>
+          ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 };

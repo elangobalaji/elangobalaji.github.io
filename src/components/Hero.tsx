@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Mail,
   Phone,
@@ -18,11 +19,15 @@ import {
   X,
   Folder,
   Microscope,
+  ArrowDown,
+  ArrowRight,
 } from 'lucide-react';
 import { ProfileData } from '../types';
+import { ResearchMetrics, MetricStat } from './ResearchMetrics';
 
 interface HeroProps {
   profile: ProfileData;
+  stats?: MetricStat[];
   isDark: boolean;
   onOpenDeployGuide: () => void;
   onOpenResume?: () => void;
@@ -30,6 +35,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({
   profile,
+  stats,
   isDark,
   onOpenDeployGuide,
   onOpenResume,
@@ -81,10 +87,193 @@ export const Hero: React.FC<HeroProps> = ({
   };
 
   return (
-    <section id="about" className="pt-24 pb-12 sm:pt-28 sm:pb-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Profile Card & Bio in al-folio layout */}
-        <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+    <>
+      {/* Spacious, Uncluttered Opening Hero */}
+      <section
+        id="home-hero"
+        className="min-h-[76vh] flex flex-col justify-center py-16 sm:py-20 lg:py-24"
+      >
+        <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Editorial Title Lockup */}
+            <div className="lg:col-span-8 space-y-6">
+              <p className="text-xs sm:text-sm font-medium text-terracotta dark:text-orange-400 tracking-wide">
+                Battery Research Scientist · Operando Imaging/Spectroscopy Expert · ML-Driven Battery Safety
+              </p>
+
+              <div className="space-y-4">
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-tight text-ink dark:text-white leading-[1.08] text-balance">
+                  {profile.name}
+                </h1>
+
+                <p className="font-display text-lg sm:text-2xl font-normal text-ink-soft dark:text-slate-200 leading-snug max-w-2xl text-balance">
+                  Unraveling Battery Behavior &amp; Degradation via Synchrotron X-ray Imaging, Spectroscopy &amp; Operando Diagnostics
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-muted dark:text-slate-400">
+                <span>Ph.D. in Chemical Engineering</span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Advisor:{' '}
+                  <strong className="font-medium text-ink dark:text-slate-200">
+                    Prof. Bing Joe Hwang
+                  </strong>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>SEED Center, Taiwan Tech</span>
+              </div>
+
+              {/* Clean Primary & Secondary Actions */}
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/publications"
+                  className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracotta-hover text-white text-sm font-semibold transition-colors shadow-xs whitespace-nowrap"
+                >
+                  <span>Explore Publications</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+
+                {onOpenResume && (
+                  <button
+                    type="button"
+                    onClick={onOpenResume}
+                    className={`inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-colors whitespace-nowrap ${
+                      isDark
+                        ? 'border-slate-700 bg-slate-900/70 text-slate-200 hover:border-orange-400 hover:text-orange-400'
+                        : 'border-rule bg-surface/90 text-ink hover:border-terracotta hover:text-terracotta'
+                    }`}
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Curriculum Vitae</span>
+                  </button>
+                )}
+
+                <a
+                  href="#about"
+                  className="inline-flex items-center space-x-1.5 px-3 py-2.5 text-sm font-medium text-muted hover:text-ink dark:text-slate-400 dark:hover:text-white transition-colors whitespace-nowrap"
+                >
+                  <span>About Me</span>
+                  <ArrowDown className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* Minimalist Scientific Synchrotron & Operando Cell Graphic */}
+            <div className="hidden lg:flex lg:col-span-4 justify-center items-center">
+              <div className="relative w-64 h-64 select-none pointer-events-none" aria-hidden="true">
+                <svg
+                  viewBox="0 0 260 260"
+                  fill="none"
+                  className="w-full h-full"
+                >
+                  {/* Outer synchrotron storage ring */}
+                  <circle
+                    cx="130"
+                    cy="130"
+                    r="112"
+                    stroke={isDark ? 'rgba(148,163,184,0.22)' : 'rgba(15,23,42,0.14)'}
+                    strokeWidth="1"
+                    strokeDasharray="4 6"
+                  />
+                  {/* Primary harmonic ring */}
+                  <circle
+                    cx="130"
+                    cy="130"
+                    r="84"
+                    stroke={isDark ? 'rgba(251,146,60,0.42)' : 'rgba(194,65,12,0.32)'}
+                    strokeWidth="1.25"
+                  />
+                  {/* Tilted diffraction orbit 1 */}
+                  <ellipse
+                    cx="130"
+                    cy="130"
+                    rx="102"
+                    ry="38"
+                    transform="rotate(-28 130 130)"
+                    stroke={isDark ? 'rgba(148,163,184,0.28)' : 'rgba(15,23,42,0.18)'}
+                    strokeWidth="1"
+                  />
+                  {/* Tilted diffraction orbit 2 */}
+                  <ellipse
+                    cx="130"
+                    cy="130"
+                    rx="102"
+                    ry="38"
+                    transform="rotate(32 130 130)"
+                    stroke={isDark ? 'rgba(251,146,60,0.28)' : 'rgba(194,65,12,0.22)'}
+                    strokeWidth="1"
+                  />
+                  {/* Precision beamline tangent axes */}
+                  <line
+                    x1="18"
+                    y1="130"
+                    x2="242"
+                    y2="130"
+                    stroke={isDark ? 'rgba(148,163,184,0.18)' : 'rgba(15,23,42,0.10)'}
+                    strokeWidth="1"
+                  />
+                  <line
+                    x1="130"
+                    y1="18"
+                    x2="130"
+                    y2="242"
+                    stroke={isDark ? 'rgba(148,163,184,0.18)' : 'rgba(15,23,42,0.10)'}
+                    strokeWidth="1"
+                  />
+                  {/* Center operando sample core */}
+                  <circle
+                    cx="130"
+                    cy="130"
+                    r="28"
+                    fill={isDark ? 'rgba(15,23,42,0.72)' : 'rgba(255,255,255,0.82)'}
+                    stroke={isDark ? 'rgba(251,146,60,0.65)' : 'rgba(194,65,12,0.55)'}
+                    strokeWidth="1.5"
+                  />
+                  <circle
+                    cx="130"
+                    cy="130"
+                    r="12"
+                    stroke={isDark ? 'rgba(148,163,184,0.5)' : 'rgba(15,23,42,0.35)'}
+                    strokeWidth="1"
+                  />
+                  <circle
+                    cx="130"
+                    cy="130"
+                    r="4"
+                    fill={isDark ? '#fb923c' : '#C2410C'}
+                  />
+                  {/* Orbital beamline focal nodes */}
+                  <circle cx="204" cy="88" r="4.5" fill={isDark ? '#fb923c' : '#C2410C'} />
+                  <circle cx="58" cy="172" r="3.5" fill={isDark ? '#94a3b8' : '#334155'} />
+                  <circle cx="195" cy="179" r="3.5" fill={isDark ? '#94a3b8' : '#334155'} />
+                  <circle cx="80" cy="61" r="3" fill={isDark ? '#fb923c' : '#C2410C'} fillOpacity="0.7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* Rolling Impact Numbers directly below the Hero actions */}
+          <ResearchMetrics
+            stats={stats && stats.length > 0 ? stats : profile.stats}
+            isDark={isDark}
+            embedded
+          />
+        </div>
+      </section>
+
+      {/* About Section (cleanly positioned below the opening Hero) */}
+      <section
+        id="about"
+        className="pt-14 pb-12 sm:pt-16 sm:pb-16 border-t border-rule dark:border-slate-800 scroll-mt-16"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-xl font-bold tracking-tight text-ink dark:text-white mb-8">
+            About
+          </h2>
+
+          {/* Profile Card & Bio in al-folio layout */}
+          <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
           {/* Profile Sidebar / Card (al-folio style) */}
           <div className="w-full md:w-64 shrink-0 flex flex-col items-center md:items-start text-center md:text-left">
             {/* Scholar Avatar / Profile Picture */}
@@ -206,9 +395,9 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
 
             {/* Name & Academic Rank */}
-            <h1 className="text-2xl font-bold tracking-tight text-ink dark:text-white">
+            <h3 className="text-2xl font-bold tracking-tight text-ink dark:text-white">
               {profile.name}
-            </h1>
+            </h3>
             <p className="text-sm font-medium text-terracotta dark:text-blue-400 mt-0.5">
               {profile.title}
             </p>
@@ -311,16 +500,6 @@ export const Hero: React.FC<HeroProps> = ({
 
           {/* Bio & Academic Mission (al-folio main column) */}
           <div className="flex-1 space-y-5 text-ink dark:text-slate-100">
-            {/* Editorial Positioning Header */}
-            <div className="pb-4 border-b border-rule dark:border-slate-800">
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-widest text-terracotta dark:text-orange-400 mb-1.5">
-                Battery Research Scientist · Operando Imaging/Spectroscopy Expert · ML-Driven Battery Safety
-              </div>
-              <h2 className="font-display text-2xl sm:text-[1.75rem] font-medium leading-snug tracking-tight text-ink dark:text-white">
-                Unraveling Battery Behavior &amp; Degradation via Synchrotron X-ray Imaging, Spectroscopy &amp; Operando Diagnostics
-              </h2>
-            </div>
-
             <div className="space-y-3 text-sm sm:text-base leading-relaxed">
               <p>
                 I am a <strong className="text-ink dark:text-white font-semibold">Battery Research Scientist</strong> (Ph.D., Taiwan Tech) at the{' '}
@@ -467,5 +646,6 @@ git add public/avatar.jpg{"\n"}git commit -m "Add official profile photo"{"\n"}g
         </div>
       )}
     </section>
+    </>
   );
 };

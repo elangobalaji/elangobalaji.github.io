@@ -6,8 +6,8 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
+import { InteractiveWebBackground } from './components/InteractiveWebBackground';
 import { Hero } from './components/Hero';
-import { ResearchMetrics } from './components/ResearchMetrics';
 import { News } from './components/News';
 import { HonorsAndAwards } from './components/HonorsAndAwards';
 import { Certifications } from './components/Certifications';
@@ -98,10 +98,13 @@ export default function App() {
     <Router>
       <ScrollToTop />
       <div
-        className={`min-h-screen transition-colors duration-150 ${
+        className={`relative min-h-screen transition-colors duration-150 ${
           isDark ? 'bg-slate-900 text-slate-100' : 'bg-paper text-ink'
         }`}
       >
+        {/* Subtle Interactive Molecular / Constellation Web Background */}
+        <InteractiveWebBackground isDark={isDark} />
+
         {/* al-folio Navigation */}
         <Navbar
           profile={profile}
@@ -112,7 +115,7 @@ export default function App() {
         />
 
         {/* Main Content Sections (al-folio layout) */}
-        <main id="main-content" className="pt-16 min-h-[calc(100vh-100px)]">
+        <main id="main-content" className="relative z-10 pt-16 min-h-[calc(100vh-100px)]">
           <Routes>
             <Route
               path="/"
@@ -120,11 +123,11 @@ export default function App() {
                 <>
                   <Hero
                     profile={profile}
+                    stats={initialProfileData.stats}
                     isDark={isDark}
                     onOpenDeployGuide={() => setDeployGuideOpen(true)}
                     onOpenResume={() => setResumeOpen(true)}
                   />
-                  <ResearchMetrics stats={initialProfileData.stats} isDark={isDark} />
                   <News news={defaultNews} isDark={isDark} />
                   <HonorsAndAwards awards={defaultAwards} isDark={isDark} />
                   <Certifications isDark={isDark} />
@@ -185,11 +188,13 @@ export default function App() {
         </main>
 
         {/* Footer */}
-        <Footer
-          profile={profile}
-          isDark={isDark}
-          onOpenDeployGuide={() => setDeployGuideOpen(true)}
-        />
+        <div className="relative z-10">
+          <Footer
+            profile={profile}
+            isDark={isDark}
+            onOpenDeployGuide={() => setDeployGuideOpen(true)}
+          />
+        </div>
 
         {/* GitHub Deployment Guide Modal */}
         <GitHubDeployModal
