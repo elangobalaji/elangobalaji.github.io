@@ -193,7 +193,7 @@ export const CoreCompetenciesCompact: React.FC<{ isDark: boolean }> = ({ isDark 
   );
 };
 
-/* Compact Interactive Pentagon Card: Radar pivoted left, hover info appears on the right */
+/* Balanced Interactive Pentagon Card: Stretches to match the McKinsey card on the left */
 export const CoreCompetenciesGraphic: React.FC<{ isDark: boolean }> = ({ isDark }) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [pinnedIdx, setPinnedIdx] = useState<number | null>(null);
@@ -201,9 +201,9 @@ export const CoreCompetenciesGraphic: React.FC<{ isDark: boolean }> = ({ isDark 
   const activeIdx = hoveredIdx ?? pinnedIdx;
   const activeDomain = activeIdx !== null ? CORE_COMPETENCIES[activeIdx] : null;
 
-  const cx = 164;
-  const cy = 92;
-  const maxR = 56;
+  const cx = 186;
+  const cy = 118;
+  const maxR = 72;
 
   const accent = isDark ? '#fb923c' : '#C2410C';
   const gridStroke = isDark ? 'rgba(148,163,184,0.22)' : 'rgba(15,23,42,0.12)';
@@ -216,27 +216,27 @@ export const CoreCompetenciesGraphic: React.FC<{ isDark: boolean }> = ({ isDark 
 
   return (
     <div
-      className={`rounded-xl border px-4 py-3 ${
+      className={`flex-1 flex flex-col rounded-xl border p-5 ${
         isDark
           ? 'bg-slate-900/70 border-slate-800'
           : 'bg-surface/90 border-rule shadow-2xs'
       }`}
     >
-      <div className="flex items-center justify-between mb-1">
+      <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-semibold text-ink dark:text-white tracking-tight">
           Core Competencies
         </span>
-        <span className="text-[10px] font-mono text-muted dark:text-slate-400">
+        <span className="text-[11px] font-mono text-muted dark:text-slate-400">
           {activeDomain ? activeDomain.short : 'Hover a domain'}
         </span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center">
-        {/* Left-pivoted compact radar graphic */}
+      <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+        {/* Left-pivoted radar graphic */}
         <div className="sm:col-span-7 flex justify-start">
           <svg
-            viewBox="0 0 328 180"
-            className="w-full max-w-[310px] h-auto block select-none"
+            viewBox="0 0 372 228"
+            className="w-full max-w-[360px] h-auto block select-none"
             role="img"
             aria-label="Interactive five-domain core competencies radar: Li-S Batteries, Synchrotron, Solid-State, Anode-Free Li, and Electrocatalysis"
             onMouseLeave={() => setHoveredIdx(null)}
@@ -252,7 +252,7 @@ export const CoreCompetenciesGraphic: React.FC<{ isDark: boolean }> = ({ isDark 
                   points={pts}
                   fill="none"
                   stroke={gridStroke}
-                  strokeWidth="0.9"
+                  strokeWidth="1"
                 />
               );
             })}
@@ -269,7 +269,7 @@ export const CoreCompetenciesGraphic: React.FC<{ isDark: boolean }> = ({ isDark 
                   y2={outer.y}
                   stroke={isSelected ? accent : gridStroke}
                   strokeOpacity={isSelected ? '0.8' : '1'}
-                  strokeWidth={isSelected ? '1.35' : '0.9'}
+                  strokeWidth={isSelected ? '1.5' : '1'}
                 />
               );
             })}
@@ -279,21 +279,21 @@ export const CoreCompetenciesGraphic: React.FC<{ isDark: boolean }> = ({ isDark 
               fill={accent}
               fillOpacity={isDark ? '0.18' : '0.13'}
               stroke={accent}
-              strokeWidth="1.75"
+              strokeWidth="2"
               strokeLinejoin="round"
             />
 
-            <circle cx={cx} cy={cy} r="2" fill={accent} fillOpacity="0.6" />
+            <circle cx={cx} cy={cy} r="2.2" fill={accent} fillOpacity="0.6" />
 
             {CORE_COMPETENCIES.map((d, idx) => {
               const pt = getPentagonPoint(cx, cy, maxR * d.score, idx);
-              const lbl = getPentagonPoint(cx, cy, maxR + 12, idx);
+              const lbl = getPentagonPoint(cx, cy, maxR + 15, idx);
               const isSelected = idx === activeIdx;
 
               const anchor =
                 idx === 0 ? 'middle' : idx === 1 || idx === 2 ? 'start' : 'end';
-              const dx = idx === 1 ? 4 : idx === 2 ? 4 : idx === 3 ? -4 : idx === 4 ? -4 : 0;
-              const dy = idx === 0 ? -4 : idx === 2 || idx === 3 ? 7 : 2.5;
+              const dx = idx === 1 ? 5 : idx === 2 ? 5 : idx === 3 ? -5 : idx === 4 ? -5 : 0;
+              const dy = idx === 0 ? -5 : idx === 2 || idx === 3 ? 8 : 3;
 
               return (
                 <g
@@ -302,24 +302,23 @@ export const CoreCompetenciesGraphic: React.FC<{ isDark: boolean }> = ({ isDark 
                   onClick={() => setPinnedIdx((prev) => (prev === idx ? null : idx))}
                   className="cursor-pointer"
                 >
-                  {/* Generous hit target over vertex and label */}
-                  <circle cx={pt.x} cy={pt.y} r="16" fill="transparent" />
+                  <circle cx={pt.x} cy={pt.y} r="18" fill="transparent" />
                   {isSelected && (
-                    <circle cx={pt.x} cy={pt.y} r="9.5" fill={accent} fillOpacity="0.22" />
+                    <circle cx={pt.x} cy={pt.y} r="11" fill={accent} fillOpacity="0.22" />
                   )}
                   <circle
                     cx={pt.x}
                     cy={pt.y}
-                    r={isSelected ? '4.6' : '3.3'}
+                    r={isSelected ? '5.2' : '3.8'}
                     fill={isSelected ? accent : isDark ? '#94a3b8' : '#334155'}
                     stroke={isDark ? '#0f172a' : '#ffffff'}
-                    strokeWidth="1.25"
+                    strokeWidth="1.4"
                   />
                   <text
                     x={lbl.x + dx}
                     y={lbl.y + dy}
                     textAnchor={anchor}
-                    fontSize="8.8"
+                    fontSize="9.8"
                     fontWeight={isSelected ? '700' : '500'}
                     fill={isSelected ? accent : labelColor}
                     fontFamily="JetBrains Mono, monospace"
@@ -334,25 +333,25 @@ export const CoreCompetenciesGraphic: React.FC<{ isDark: boolean }> = ({ isDark 
 
         {/* Right-side hover detail panel inside the same card */}
         <div
-          className={`sm:col-span-5 sm:border-l sm:pl-4 min-h-[112px] flex flex-col justify-center ${
+          className={`sm:col-span-5 sm:border-l sm:pl-5 sm:py-2 h-full flex flex-col justify-center ${
             isDark ? 'border-slate-800' : 'border-rule'
           }`}
         >
           {activeDomain ? (
-            <div className="space-y-1.5 transition-opacity duration-150">
-              <div className="text-xs font-semibold text-terracotta dark:text-orange-400 leading-snug">
+            <div className="space-y-2 transition-opacity duration-150">
+              <div className="text-sm font-semibold text-terracotta dark:text-orange-400 leading-snug">
                 {activeDomain.label}
               </div>
-              <div className="text-[11px] font-mono text-ink dark:text-slate-200 leading-snug">
+              <div className="text-xs font-mono text-ink dark:text-slate-200 leading-snug">
                 {activeDomain.focus}
               </div>
-              <p className="text-[11px] text-muted dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-muted dark:text-slate-400 leading-relaxed">
                 {activeDomain.summary}
               </p>
             </div>
           ) : (
             <p className="text-xs text-muted dark:text-slate-400 leading-relaxed">
-              Hover over any domain on the radar to view its research focus and experimental scope.
+              Hover over any domain on the radar to inspect its research focus and experimental scope.
             </p>
           )}
         </div>

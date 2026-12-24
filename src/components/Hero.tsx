@@ -276,7 +276,7 @@ export const Hero: React.FC<HeroProps> = ({
           </h2>
 
           {/* Profile Card & Bio in al-folio layout */}
-          <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+          <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-stretch">
           {/* Profile Sidebar / Card (al-folio style) */}
           <div className="w-full md:w-64 shrink-0 flex flex-col items-center md:items-start text-center md:text-left">
             {/* Scholar Avatar / Profile Picture */}
@@ -502,7 +502,7 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           {/* Bio & Academic Mission (al-folio main column) */}
-          <div className="flex-1 space-y-5 text-ink dark:text-slate-100">
+          <div className="flex-1 flex flex-col gap-5 text-ink dark:text-slate-100">
             <div className="space-y-3 text-sm sm:text-base leading-relaxed">
               <p>
                 I am a <strong className="text-ink dark:text-white font-semibold">Battery Research Scientist</strong> (Ph.D., Taiwan Tech) at the{' '}
