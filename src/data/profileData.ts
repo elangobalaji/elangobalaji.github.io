@@ -531,9 +531,9 @@ export const defaultSkills: SkillItem[] = [
   { name: 'Doctor Blade Slurry Coating', category: 'synthesis', level: 'Expert', years: '6 yrs' },
   { name: 'Hydrothermal & Solvothermal Synthesis', category: 'synthesis', level: 'Expert', years: '5 yrs' },
   { name: 'Wet Chemical & Nanomaterial Synthesis', category: 'synthesis', level: 'Expert', years: '6 yrs' },
-  { name: 'Operando Coin & Optical Cell Assembly', category: 'synthesis', level: 'Expert', years: '5 yrs' },
-  { name: 'KP Cells for Solid-State Batteries', category: 'synthesis', level: 'Advanced', years: '3 yrs' },
-  { name: 'Glovebox Handling & Inert Atmosphere', category: 'synthesis', level: 'Expert', years: '6 yrs' },
+  { name: 'Operando Coin & Optical Cell Assembly', category: 'assembly', level: 'Expert', years: '5 yrs' },
+  { name: 'KP Cells for Solid-State Batteries', category: 'assembly', level: 'Advanced', years: '3 yrs' },
+  { name: 'Glovebox Handling & Inert Atmosphere', category: 'assembly', level: 'Expert', years: '6 yrs' },
 
   // Computation & Visualization
   { name: 'Machine Learning (Battery Safety)', category: 'computation', level: 'Advanced', years: '3 yrs' },
@@ -544,6 +544,7 @@ export const defaultSkills: SkillItem[] = [
 
   // Core Domains & Competencies
   { name: 'Lithium-Sulfur (Li-S) Batteries', category: 'domains', level: 'Expert', years: '5 yrs' },
+  { name: 'Solid-State Batteries', category: 'domains', level: 'Advanced', years: '3 yrs' },
   { name: 'Anode-Free Lithium Metal Cells', category: 'domains', level: 'Expert', years: '4 yrs' },
   { name: 'Electrocatalysis & Redox Kinetics', category: 'domains', level: 'Expert', years: '5 yrs' },
   { name: 'Cross-Functional Team Collaboration', category: 'domains', level: 'Expert', years: '6 yrs' },

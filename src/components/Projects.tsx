@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Project, ProjectCategory } from '../types';
 import { ProjectModal } from './ProjectModal';
+import { ResearchVisual } from './ResearchVisuals';
 
 interface ProjectsProps {
   projects: Project[];
@@ -82,12 +83,15 @@ export const Projects: React.FC<ProjectsProps> = ({ projects, isDark }) => {
             >
               <div>
                 {/* Header with Project Index and Category */}
-                <div className="flex items-center justify-between text-xs text-muted dark:text-slate-400 mb-2">
+                <div className="flex items-center justify-between text-xs text-muted dark:text-slate-400 mb-3">
                   <span className="font-mono font-medium">[{idx + 1}]</span>
                   <span className="capitalize px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-medium">
                     {project.category}
                   </span>
                 </div>
+
+                {/* Tailored Interactive Scientific Graphic */}
+                <ResearchVisual projectId={project.id} isDark={isDark} />
 
                 <h3 className="text-base font-bold text-ink dark:text-white leading-snug mb-2">
                   {project.title}

@@ -2,6 +2,7 @@ import React from 'react';
 import { Activity, Microscope, Layers, Box, Cpu, Compass } from 'lucide-react';
 import { SkillItem } from '../types';
 import { Certifications } from './Certifications';
+import { SkillVisual } from './SkillVisuals';
 
 interface SkillsProps {
   skills: SkillItem[];
@@ -44,7 +45,7 @@ export const Skills: React.FC<SkillsProps> = ({ skills, isDark }) => {
       id: 'domains',
       title: 'Core Domains & Competencies',
       icon: Compass,
-      description: 'Lithium–Sulfur batteries, anode-free batteries, electrocatalysis, synchrotron beamtime execution',
+      description: 'Lithium–Sulfur batteries, solid-state batteries, anode-free batteries, electrocatalysis, synchrotron beamtime execution',
     },
   ];
 
@@ -58,7 +59,7 @@ export const Skills: React.FC<SkillsProps> = ({ skills, isDark }) => {
           Experimental capabilities across synchrotron beamline campaigns, electrochemistry, and computational modeling.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {skillCategories.map((cat) => {
             const Icon = cat.icon;
             const categorySkills = skills.filter((s) => s.category === cat.id);
@@ -66,26 +67,29 @@ export const Skills: React.FC<SkillsProps> = ({ skills, isDark }) => {
             return (
               <div
                 key={cat.id}
-                className={`p-4 rounded-lg border flex flex-col justify-between transition-colors ${
+                className={`p-5 rounded-lg border flex flex-col justify-between transition-colors ${
                   isDark
                     ? 'bg-slate-900/60 border-slate-800'
                     : 'bg-surface border-rule'
                 }`}
               >
                 <div>
-                  <div className="flex items-center space-x-2 text-terracotta dark:text-blue-400 mb-2">
+                  <div className="flex items-center space-x-2 text-terracotta dark:text-orange-400 mb-3">
                     <Icon className="w-4 h-4 shrink-0" />
-                    <h3 className="font-bold text-sm text-ink dark:text-white">
+                    <h3 className="font-bold text-sm sm:text-base text-ink dark:text-white">
                       {cat.title}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-ink-soft dark:text-slate-300 leading-relaxed mb-4">
+                  {/* Interactive Domain-Specific Scientific Graphic */}
+                  <SkillVisual categoryId={cat.id} isDark={isDark} />
+
+                  <p className="text-xs sm:text-sm text-ink-soft dark:text-slate-300 leading-relaxed mb-4">
                     {cat.description}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100 dark:border-slate-800">
                   {categorySkills.map((s) => (
                     <span
                       key={s.name}

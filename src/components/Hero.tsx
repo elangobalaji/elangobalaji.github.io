@@ -27,6 +27,7 @@ import { ResearchMetrics, MetricStat } from './ResearchMetrics';
 import { SynchrotronOrbital } from './SynchrotronOrbital';
 import { XasEdgeSimulator } from './XasEdgeSimulator';
 import { InteractiveWebBackground } from './InteractiveWebBackground';
+import { CoreCompetenciesGraphic } from './CoreCompetenciesRadar';
 
 interface HeroProps {
   profile: ProfileData;
@@ -526,45 +527,8 @@ export const Hero: React.FC<HeroProps> = ({
               </p>
             </div>
 
-            {/* Academic Mentorship Banner */}
-            <div
-              className={`p-3.5 rounded-lg border text-xs leading-relaxed ${
-                isDark
-                  ? 'bg-slate-800/80 border-slate-700 text-slate-200'
-                  : 'bg-slate-50 border-rule text-slate-700'
-              }`}
-            >
-              <span className="font-semibold text-ink dark:text-white">
-                International Advisory & Collaboration:{' '}
-              </span>
-              The SEED Center is supported by an international advisory board including{' '}
-              <strong className="text-ink dark:text-white font-semibold">Prof. Martin Winter</strong> (MEET Battery Research Center, University of Münster, Germany),{' '}
-              <strong className="text-ink dark:text-white font-semibold">Prof. A. Manthiram</strong> (University of Texas at Austin), and{' '}
-              <strong className="text-ink dark:text-white font-semibold">Prof. Hongjie Dai</strong> (Stanford University).
-            </div>
-
-            {/* Quick Metrics Bar (al-folio academic badges) */}
-            <div className="pt-1 flex flex-wrap gap-2 text-xs">
-              <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full font-medium bg-orange-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-orange-200 dark:border-blue-800">
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>20+ Publications · 1,000+ Citations</span>
-              </span>
-
-              <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                <Award className="w-3.5 h-3.5" />
-                <span>Operando Diagnostics</span>
-              </span>
-
-              <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full font-medium bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-                <Microscope className="w-3.5 h-3.5" />
-                <span>Synchrotron based XAS/TXM</span>
-              </span>
-
-              <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full font-medium bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
-                <Flame className="w-3.5 h-3.5" />
-                <span>NSRRC Beamlines (TLS-16A & TPS-32A)</span>
-              </span>
-            </div>
+            {/* Interactive Core Competencies Graphic */}
+            <CoreCompetenciesGraphic isDark={isDark} />
           </div>
         </div>
 

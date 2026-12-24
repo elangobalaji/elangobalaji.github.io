@@ -54,7 +54,7 @@ export interface Project {
   highlights: string[];
 }
 
-export type SkillCategory = 'diagnostics' | 'characterization' | 'synthesis' | 'computation' | 'domains';
+export type SkillCategory = 'diagnostics' | 'characterization' | 'synthesis' | 'assembly' | 'computation' | 'domains';
 
 export interface SkillItem {
   name: string;
