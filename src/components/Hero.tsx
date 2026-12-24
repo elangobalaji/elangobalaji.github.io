@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { ProfileData } from '../types';
 import { ResearchMetrics, MetricStat } from './ResearchMetrics';
+import { SynchrotronOrbital } from './SynchrotronOrbital';
 
 interface HeroProps {
   profile: ProfileData;
@@ -159,97 +160,9 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
             </div>
 
-            {/* Minimalist Scientific Synchrotron & Operando Cell Graphic */}
+            {/* Live Scientific Synchrotron & Atomic Orbital Graphic */}
             <div className="hidden lg:flex lg:col-span-4 justify-center items-center">
-              <div className="relative w-64 h-64 select-none pointer-events-none" aria-hidden="true">
-                <svg
-                  viewBox="0 0 260 260"
-                  fill="none"
-                  className="w-full h-full"
-                >
-                  {/* Outer synchrotron storage ring */}
-                  <circle
-                    cx="130"
-                    cy="130"
-                    r="112"
-                    stroke={isDark ? 'rgba(148,163,184,0.22)' : 'rgba(15,23,42,0.14)'}
-                    strokeWidth="1"
-                    strokeDasharray="4 6"
-                  />
-                  {/* Primary harmonic ring */}
-                  <circle
-                    cx="130"
-                    cy="130"
-                    r="84"
-                    stroke={isDark ? 'rgba(251,146,60,0.42)' : 'rgba(194,65,12,0.32)'}
-                    strokeWidth="1.25"
-                  />
-                  {/* Tilted diffraction orbit 1 */}
-                  <ellipse
-                    cx="130"
-                    cy="130"
-                    rx="102"
-                    ry="38"
-                    transform="rotate(-28 130 130)"
-                    stroke={isDark ? 'rgba(148,163,184,0.28)' : 'rgba(15,23,42,0.18)'}
-                    strokeWidth="1"
-                  />
-                  {/* Tilted diffraction orbit 2 */}
-                  <ellipse
-                    cx="130"
-                    cy="130"
-                    rx="102"
-                    ry="38"
-                    transform="rotate(32 130 130)"
-                    stroke={isDark ? 'rgba(251,146,60,0.28)' : 'rgba(194,65,12,0.22)'}
-                    strokeWidth="1"
-                  />
-                  {/* Precision beamline tangent axes */}
-                  <line
-                    x1="18"
-                    y1="130"
-                    x2="242"
-                    y2="130"
-                    stroke={isDark ? 'rgba(148,163,184,0.18)' : 'rgba(15,23,42,0.10)'}
-                    strokeWidth="1"
-                  />
-                  <line
-                    x1="130"
-                    y1="18"
-                    x2="130"
-                    y2="242"
-                    stroke={isDark ? 'rgba(148,163,184,0.18)' : 'rgba(15,23,42,0.10)'}
-                    strokeWidth="1"
-                  />
-                  {/* Center operando sample core */}
-                  <circle
-                    cx="130"
-                    cy="130"
-                    r="28"
-                    fill={isDark ? 'rgba(15,23,42,0.72)' : 'rgba(255,255,255,0.82)'}
-                    stroke={isDark ? 'rgba(251,146,60,0.65)' : 'rgba(194,65,12,0.55)'}
-                    strokeWidth="1.5"
-                  />
-                  <circle
-                    cx="130"
-                    cy="130"
-                    r="12"
-                    stroke={isDark ? 'rgba(148,163,184,0.5)' : 'rgba(15,23,42,0.35)'}
-                    strokeWidth="1"
-                  />
-                  <circle
-                    cx="130"
-                    cy="130"
-                    r="4"
-                    fill={isDark ? '#fb923c' : '#C2410C'}
-                  />
-                  {/* Orbital beamline focal nodes */}
-                  <circle cx="204" cy="88" r="4.5" fill={isDark ? '#fb923c' : '#C2410C'} />
-                  <circle cx="58" cy="172" r="3.5" fill={isDark ? '#94a3b8' : '#334155'} />
-                  <circle cx="195" cy="179" r="3.5" fill={isDark ? '#94a3b8' : '#334155'} />
-                  <circle cx="80" cy="61" r="3" fill={isDark ? '#fb923c' : '#C2410C'} fillOpacity="0.7" />
-                </svg>
-              </div>
+              <SynchrotronOrbital isDark={isDark} />
             </div>
           </div>
 
