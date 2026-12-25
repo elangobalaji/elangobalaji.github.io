@@ -5,6 +5,7 @@ interface InteractiveWebBackgroundProps {
 }
 
 interface NodeParticle {
+  side: 'left' | 'right';
   x: number;
   y: number;
   vx: number;
@@ -49,7 +50,6 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let animationFrameId = 0;
 
-    // Client-space pointer coordinates (converted to canvas-local each frame so scroll stays exact)
     const pointerClient = {
       x: -9999,
       y: -9999,
@@ -64,35 +64,51 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
       feather: 52,
     };
 
-    // Condensed lattice & cursor-clustering tuning
+    // Condensed lattice & cursor-clustering tuning (restored exact previous feel)
     const LINK_DISTANCE = 94;
     const POINTER_PULL_RADIUS = 230;
     const POINTER_LINK_RADIUS = 150;
 
-    let bandLeft = width * 0.43;
-    let bandWidth = width - bandLeft;
+    // Right band: exact previous geometry reaching cleanly from right edge into mid area
+    // Left band: fills the left-side empty margin space cleanly without overlapping headline text
+    let rightBandLeft = width * 0.43;
+    let rightBandWidth = width - rightBandLeft;
+    let leftBandMaxX = 0;
     let particles: NodeParticle[] = [];
 
     const updateBandGeometry = () => {
       if (width < 768) {
-        bandLeft = Math.floor(width * 0.36);
+        rightBandLeft = Math.floor(width * 0.36);
       } else {
-        bandLeft = Math.floor(width * 0.43);
+        rightBandLeft = Math.floor(width * 0.43);
       }
-      bandWidth = Math.max(40, width - bandLeft);
+      rightBandWidth = Math.max(40, width - rightBandLeft);
+
+      // Left-side empty margin outside max-w-5xl (1024px)
+      const leftEmptyMargin = Math.max(0, Math.floor((width - 1024) / 2));
+      if (leftEmptyMargin >= 44) {
+        leftBandMaxX = leftEmptyMargin + 20;
+      } else if (width >= 960) {
+        leftBandMaxX = 68;
+      } else {
+        leftBandMaxX = 0;
+      }
     };
 
     const createParticles = () => {
       updateBandGeometry();
-      const bandArea = bandWidth * height;
-      const count = Math.max(68, Math.min(155, Math.floor(bandArea / 2900)));
 
-      particles = Array.from({ length: count }, (_, idx) => {
+      // Exact previous right-side mesh density & distribution
+      const rightArea = rightBandWidth * height;
+      const rightCount = Math.max(68, Math.min(155, Math.floor(rightArea / 2900)));
+
+      const rightParticles: NodeParticle[] = Array.from({ length: rightCount }, (_, idx) => {
         const u = Math.pow(Math.random(), 0.72);
-        const startX = bandLeft + 10 + u * Math.max(20, bandWidth - 20);
+        const startX = rightBandLeft + 10 + u * Math.max(20, rightBandWidth - 20);
         const startY = 10 + Math.random() * Math.max(20, height - 20);
 
         return {
+          side: 'right',
           x: startX,
           y: startY,
           vx: 0,
@@ -106,6 +122,36 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
           clusterRadius: 16 + Math.random() * 52,
         };
       });
+
+      // Matching condensed mesh inside the left-side empty space
+      let leftParticles: NodeParticle[] = [];
+      if (leftBandMaxX > 24) {
+        const leftArea = leftBandMaxX * height;
+        const leftCount = Math.max(26, Math.min(78, Math.floor(leftArea / 2400)));
+
+        leftParticles = Array.from({ length: leftCount }, (_, idx) => {
+          const u = Math.pow(Math.random(), 0.78);
+          const startX = 6 + (1 - u) * Math.max(16, leftBandMaxX - 14);
+          const startY = 10 + Math.random() * Math.max(20, height - 20);
+
+          return {
+            side: 'left',
+            x: startX,
+            y: startY,
+            vx: 0,
+            vy: 0,
+            homeX: startX,
+            homeY: startY,
+            homeVx: (Math.random() - 0.5) * 0.34,
+            homeVy: (Math.random() - 0.5) * 0.34,
+            radius: Math.random() * 1.25 + 0.9,
+            accent: idx % 5 === 0,
+            clusterRadius: 15 + Math.random() * 44,
+          };
+        });
+      }
+
+      particles = [...leftParticles, ...rightParticles];
     };
 
     const resize = () => {
@@ -124,19 +170,28 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
       createParticles();
     };
 
-    // Combined fade: smooth dissolve at mid-area edge, soft fade at bottom seam, and complete isolation around the orbital graphic
-    const getSpatialFade = (x: number, y: number): number => {
-      if (x <= bandLeft) return 0;
-
-      const featherX = Math.min(210, bandWidth * 0.42);
-      const distFromInnerEdge = x - bandLeft;
+    const getSpatialFade = (x: number, y: number, side: 'left' | 'right'): number => {
       let fade = 1;
-      if (distFromInnerEdge < featherX) {
-        const tx = distFromInnerEdge / featherX;
-        fade *= tx * tx * (3 - 2 * tx);
+
+      if (side === 'left') {
+        if (leftBandMaxX <= 0 || x >= leftBandMaxX) return 0;
+        const featherLeft = Math.min(76, leftBandMaxX * 0.45);
+        const distFromInner = leftBandMaxX - x;
+        if (distFromInner < featherLeft) {
+          const t = distFromInner / featherLeft;
+          fade *= t * t * (3 - 2 * t);
+        }
+      } else {
+        if (x <= rightBandLeft) return 0;
+        const featherRight = Math.min(210, rightBandWidth * 0.42);
+        const distFromInner = x - rightBandLeft;
+        if (distFromInner < featherRight) {
+          const t = distFromInner / featherRight;
+          fade *= t * t * (3 - 2 * t);
+        }
       }
 
-      // Soft bottom feather so the web dissolves cleanly above the About section border
+      // Soft bottom dissolve right above the About divider
       const bottomFeather = 64;
       const distFromBottom = height - y;
       if (distFromBottom < bottomFeather) {
@@ -144,7 +199,8 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
         fade *= tb * tb * (3 - 2 * tb);
       }
 
-      if (exclusion.active) {
+      // Complete isolation halo around the hero orbital graphic
+      if (exclusion.active && side === 'right') {
         const distOrbital = Math.hypot(x - exclusion.cx, y - exclusion.cy);
         if (distOrbital <= exclusion.radius) return 0;
         if (distOrbital < exclusion.radius + exclusion.feather) {
@@ -172,7 +228,6 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
       const dark = isDarkRef.current;
       const canvasRect = canvas.getBoundingClientRect();
 
-      // Skip painting completely once the hero section is scrolled out of the viewport
       if (canvasRect.bottom < -40 || canvasRect.top > window.innerHeight + 40) {
         if (!prefersReducedMotion) {
           animationFrameId = window.requestAnimationFrame(drawFrame);
@@ -182,7 +237,7 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
 
       ctx.clearRect(0, 0, width, height);
 
-      // Compute orbital graphic exclusion zone in canvas-local coordinates
+      // Sync orbital graphic exclusion zone in canvas-local coords
       const orbitalEl = document.getElementById('hero-orbital-graphic');
       if (orbitalEl) {
         const oRect = orbitalEl.getBoundingClientRect();
@@ -199,35 +254,44 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
         exclusion.active = false;
       }
 
-      // Convert pointer into hero-canvas local coordinates
       const px = pointerClient.x - canvasRect.left;
       const py = pointerClient.y - canvasRect.top;
-      const pointerInsideHero =
-        pointerClient.active &&
-        px >= bandLeft - 40 &&
-        px <= width + 20 &&
-        py >= -20 &&
-        py <= height + 20;
+      const pointerInVerticalHero = pointerClient.active && py >= -20 && py <= height + 20;
 
       const pointerInsideOrbital =
         exclusion.active &&
         pointerClient.active &&
         Math.hypot(px - exclusion.cx, py - exclusion.cy) < exclusion.radius + 16;
 
-      const pointerInZone = pointerInsideHero && !pointerInsideOrbital;
+      const pointerInLeft =
+        leftBandMaxX > 24 && pointerInVerticalHero && px >= -20 && px <= leftBandMaxX + 24;
+      const pointerInRight =
+        pointerInVerticalHero &&
+        px >= rightBandLeft - 40 &&
+        px <= width + 20 &&
+        !pointerInsideOrbital;
+
+      const activePointerSide: 'left' | 'right' | null = pointerInLeft
+        ? 'left'
+        : pointerInRight
+        ? 'right'
+        : null;
 
       if (!prefersReducedMotion) {
         const repelRadius = exclusion.radius + 22;
 
         for (const p of particles) {
+          const minX = p.side === 'left' ? 4 : rightBandLeft + 8;
+          const maxX = p.side === 'left' ? leftBandMaxX - 4 : width - 8;
+
           p.homeX += p.homeVx;
           p.homeY += p.homeVy;
 
-          if (p.homeX < bandLeft + 8) {
-            p.homeX = bandLeft + 8;
+          if (p.homeX < minX) {
+            p.homeX = minX;
             p.homeVx = Math.abs(p.homeVx);
-          } else if (p.homeX > width - 8) {
-            p.homeX = width - 8;
+          } else if (p.homeX > maxX) {
+            p.homeX = maxX;
             p.homeVx = -Math.abs(p.homeVx);
           }
 
@@ -241,7 +305,7 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
 
           let attracted = false;
 
-          if (pointerInZone) {
+          if (activePointerSide === p.side) {
             const dx = px - p.x;
             const dy = py - p.y;
             const distSq = dx * dx + dy * dy;
@@ -267,7 +331,7 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
           p.vx += (p.homeX - p.x) * restoreK;
           p.vy += (p.homeY - p.y) * restoreK;
 
-          if (exclusion.active) {
+          if (exclusion.active && p.side === 'right') {
             const odx = p.x - exclusion.cx;
             const ody = p.y - exclusion.cy;
             const oDist = Math.hypot(odx, ody) || 0.001;
@@ -290,34 +354,42 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
           p.x += p.vx;
           p.y += p.vy;
 
-          if (p.x < bandLeft) p.x = bandLeft;
-          else if (p.x > width - 2) p.x = width - 2;
+          if (p.side === 'left') {
+            if (p.x < 2) p.x = 2;
+            else if (p.x > leftBandMaxX) p.x = leftBandMaxX;
+          } else {
+            if (p.x < rightBandLeft) p.x = rightBandLeft;
+            else if (p.x > width - 2) p.x = width - 2;
+          }
+
           if (p.y < 2) p.y = 2;
           else if (p.y > height - 2) p.y = height - 2;
         }
       }
 
-      // Draw condensed mesh web lines
+      // Draw condensed mesh web lines within each side
       const linkDistSqMax = LINK_DISTANCE * LINK_DISTANCE;
       ctx.lineWidth = 0.74;
 
       for (let i = 0; i < particles.length; i++) {
         const a = particles[i];
-        const fadeA = getSpatialFade(a.x, a.y);
+        const fadeA = getSpatialFade(a.x, a.y, a.side);
         if (fadeA < 0.015) continue;
 
         for (let j = i + 1; j < particles.length; j++) {
           const b = particles[j];
+          if (a.side !== b.side) continue;
+
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const distSq = dx * dx + dy * dy;
           if (distSq < linkDistSqMax) {
-            const fadeB = getSpatialFade(b.x, b.y);
+            const fadeB = getSpatialFade(b.x, b.y, b.side);
             if (fadeB < 0.015) continue;
 
             const midX = (a.x + b.x) * 0.5;
             const midY = (a.y + b.y) * 0.5;
-            const fadeMid = getSpatialFade(midX, midY);
+            const fadeMid = getSpatialFade(midX, midY, a.side);
             const fade = Math.min(fadeA, fadeB, fadeMid);
             if (fade < 0.015) continue;
 
@@ -325,7 +397,7 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
             const proximity = 1 - dist / LINK_DISTANCE;
 
             let clusterBoost = 1;
-            if (pointerInZone) {
+            if (activePointerSide === a.side) {
               const mdx = midX - px;
               const mdy = midY - py;
               const mDist = Math.hypot(mdx, mdy);
@@ -350,19 +422,20 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
       }
 
       // Draw interactive terracotta filaments toward pointer
-      if (pointerInZone) {
+      if (activePointerSide) {
         const pointerLinkSqMax = POINTER_LINK_RADIUS * POINTER_LINK_RADIUS;
-        const pointerFade = getSpatialFade(px, py);
+        const pointerFade = getSpatialFade(px, py, activePointerSide);
         ctx.lineWidth = 0.92;
 
         if (pointerFade > 0.02) {
           for (const p of particles) {
+            if (p.side !== activePointerSide) continue;
             const dx = px - p.x;
             const dy = py - p.y;
             const distSq = dx * dx + dy * dy;
             if (distSq < pointerLinkSqMax) {
-              const fadeP = getSpatialFade(p.x, p.y);
-              const fadeMid = getSpatialFade((p.x + px) * 0.5, (p.y + py) * 0.5);
+              const fadeP = getSpatialFade(p.x, p.y, p.side);
+              const fadeMid = getSpatialFade((p.x + px) * 0.5, (p.y + py) * 0.5, p.side);
               const fade = Math.min(fadeP, fadeMid, Math.max(pointerFade, fadeP * 0.85));
               if (fade < 0.02) continue;
 
@@ -385,7 +458,7 @@ export const InteractiveWebBackground: React.FC<InteractiveWebBackgroundProps> =
 
       // Draw nodes
       for (const p of particles) {
-        const fade = getSpatialFade(p.x, p.y);
+        const fade = getSpatialFade(p.x, p.y, p.side);
         if (fade < 0.015) continue;
 
         const alpha = (p.accent ? (dark ? 0.72 : 0.56) : dark ? 0.48 : 0.36) * fade;
